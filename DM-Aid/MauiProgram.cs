@@ -2,6 +2,7 @@
 
 using DM_Aid.Services.Interfaces;
 using DM_Aid.Services;
+using DM_Aid.Config;
 
 using DM_Aid.ViewModel.Navigationbar;
 using DM_Aid.ViewModel.Auth;
@@ -10,8 +11,6 @@ using DM_Aid.View.Navigationbar;
 using DM_Aid.View.Donation;
 using DM_Aid.View.Auth;
 
-
-using DM_Aid.Config;
 
 using CommunityToolkit.Maui;
 using Microsoft.Extensions.Logging;

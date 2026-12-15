@@ -4,7 +4,8 @@ using System.Text;
 
 namespace DM_Aid.ViewModel.Donation
 {
-    internal class CampaignTabViewModel
+    public class CampaignTabViewModel
     {
+
     }
 }

@@ -2,7 +2,7 @@
 using CommunityToolkit.Mvvm.Input;
 using DM_Aid.Services.Interfaces;
 
-namespace DM_Aid.ViewModel.Auth
+namespace DM_Aid.ViewModel.Navigationbar
 {
     public partial class ProfileViewModel : ObservableObject
     {
@@ -32,9 +32,10 @@ namespace DM_Aid.ViewModel.Auth
         public async Task LoadProfile()
         {
             // BismiIllah
-            // Load the current user and save their info (Email, AdminName and so on)
-            // If there is no info about the user, navigate to a
-            // new ProfilePage that ask the user to registere to get more benifits (for example saving audios and so on)
+            // Load the current user and save their info
+            // If there is no info about the user, then navigate to new ProfilePage that shows the
+            // user that he can register
+            
 
             var user = _authService.CurrentUser();
             if (user != null)

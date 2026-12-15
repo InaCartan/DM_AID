@@ -1,14 +1,51 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <Shell
     x:Class="DM_Aid.AppShell"
+    
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    
     xmlns:local="clr-namespace:DM_Aid"
+    xmlns:navigation="clr-namespace:DM_Aid.View.Navigationbar"
+    xmlns:auth="clr-namespace:DM_Aid.View.Auth"
+    
     Title="DM_Aid">
 
+    <!-- Login & SignUp -->
     <ShellContent
+    Route="LoginPage"
+    ContentTemplate="{DataTemplate auth:LoginPage}" />
+
+    <ShellContent
+    Route="SignUpPage"
+    ContentTemplate="{DataTemplate auth:SignUpPage}" />
+
+
+    <TabBar>
+
+        <!-- Home -->
+        <ShellContent
         Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+        Icon="tab_home.png"
+        ContentTemplate="{DataTemplate navigation:HomePage}"
+        Route="HomePage"/>
+
+        <!-- Campaign -->
+        <ShellContent
+        Title="Campaign"
+            
+        ContentTemplate="{DataTemplate navigation:CampaignPage}"
+        Route="CampaignPage"/>
+
+        <!-- Profile -->
+        <ShellContent
+        Title="Profile"
+        
+        ContentTemplate="{DataTemplate navigation:ProfilePage}"
+        Route="ProfilePage/"/>
+
+
+
+    </TabBar>
 
 </Shell>

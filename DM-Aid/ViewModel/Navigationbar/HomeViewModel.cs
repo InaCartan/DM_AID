@@ -62,8 +62,6 @@ namespace DM_Aid.ViewModel.Navigationbar
                 {
                     LatestCampaigns.Add(campaign);
                 }
-
-
             }
             catch 
             {
