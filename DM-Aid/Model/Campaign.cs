@@ -3,6 +3,7 @@ using Supabase.Postgrest.Models;
 
 namespace DM_Aid.Model
 {
+    [Table("campaign")]
     public class Campaign : BaseModel
     {
         [PrimaryKey("id", false)]

@@ -3,6 +3,7 @@ using Supabase.Postgrest.Models;
 
 namespace DM_Aid.Model
 {
+    [Table("donation")]
     public class Donation : BaseModel
     {
 
