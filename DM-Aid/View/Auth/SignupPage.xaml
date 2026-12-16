@@ -1,12 +1,106 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+<ContentPage x:Class="DM_Aid.View.Auth.SignupPage"
+             Title="SignupPage"
+    
+             xmlns:viewmodel="clr-namespace:DM_Aid.ViewModel.Auth"
+             x:DataType="viewmodel:AuthViewModel"
+             xmlns:model="clr-namespace:DM_Aid.Model"
+
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="DM_Aid.View.Auth.SignupPage"
-             Title="SignupPage">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
+             
+             >
+
+    <ScrollView>
+
+        <VerticalStackLayout
+        Padding="30"
+        Spacing="20"
+        VerticalOptions="Center">
+
+            <!-- Title -->
+            <Label
+            Text="DM-Aid"
+            FontSize="32"
+            FontAttributes="Bold"
             HorizontalOptions="Center" />
-    </VerticalStackLayout>
+
+            <Label
+            Text="Sign up"
+            FontSize="20"
+            HorizontalOptions="Center" />
+
+
+
+            <!-- Email -->
+            <VerticalStackLayout Spacing="6">
+
+                <Label
+                Text="Email"
+                FontAttributes="Bold" />
+
+                <Entry
+                Placeholder="Indtast din email"
+                Keyboard="Email"
+                Text="{Binding Email}" />
+
+                <Label 
+                Text="{Binding EmailError}" 
+                TextColor="Red" 
+                FontSize="12"/>
+
+            </VerticalStackLayout>
+
+            <!-- Donor Name -->
+            <VerticalStackLayout Spacing="6">
+
+                <Label
+                Text="Navn"
+                FontAttributes="Bold" />
+
+                <Entry
+                Placeholder="Indtast dit navn"
+                Text="{Binding DonorName}" />
+
+                <Label
+                Text="{Binding DonorNameError}"
+                TextColor="Red"
+                FontSize="12" />
+
+            </VerticalStackLayout>
+
+            <!-- Password -->
+            <VerticalStackLayout Spacing="6">
+
+                <Label
+                Text="Adgangskode"
+                FontAttributes="Bold" />
+
+                <Entry
+                Placeholder="Indtast din adgangskode"
+                IsPassword="True"
+                Text="{Binding Password}" />
+
+                <Label
+                Text="{Binding PasswordError}"
+                TextColor="Red"
+                FontSize="12" />
+
+            </VerticalStackLayout>
+
+
+            <!-- Signup Button -->
+            <Button
+            Text="Opret dig!"
+            Command="{Binding SignUpCommand}"
+            BackgroundColor="Transparent"/>
+
+            <Button
+            Text="Har du allerede en bruger?"
+            Command="{Binding LogInRedirectCommand}"
+            BackgroundColor="Transparent"/>
+
+        </VerticalStackLayout>
+
+    </ScrollView>
 </ContentPage>

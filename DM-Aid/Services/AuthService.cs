@@ -14,20 +14,23 @@ namespace DM_Aid.Services
         }
 
 
-        public async Task SignUp(string email, string password, string adminName)
+        public async Task SignUp(string email, string password, string donorName)
         {
             var options = new Supabase.Gotrue.SignUpOptions
             {
                 Data = new Dictionary<string, object>
                 {
-                    ["admin_name"] = adminName.Trim()
+                    ["donor_name"] = donorName.Trim()
                 }
             };
 
-            var response = await _supabaseClient.Auth.SignUp(
-                email.Trim(),
-                password,
+            var response = await _supabaseClient.Auth.SignUpAsync(
+                Supabase.Gotrue.Constants.SignUpType.Email, // tells what kind of signup (email or phone signup, where in this case it's email)
+                email, 
+                password, 
                 options);
+                
+                
 
             if (response?.User == null ||
                 string.IsNullOrWhiteSpace(response.User.Id))

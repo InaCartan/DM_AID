@@ -50,7 +50,7 @@ namespace DM_Aid
             builder.Services.AddSingleton<CampaignViewModel>();
             builder.Services.AddSingleton<DonationViewModel>();
 
-            builder.Services.AddTransient<LoginViewModel>();
+            builder.Services.AddTransient<AuthViewModel>();
             builder.Services.AddTransient<ProfileViewModel>();
 
             // Views

@@ -16,8 +16,8 @@
     Route="LoginPage"
     ContentTemplate="{DataTemplate auth:LoginPage}" />
 
-    <ShellContent
-    Route="SignUpPage"
+    <ShellContent   
+    Route="SignupPage"
     ContentTemplate="{DataTemplate auth:SignupPage}" />
 
 
