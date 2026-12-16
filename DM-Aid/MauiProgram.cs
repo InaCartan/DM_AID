@@ -60,6 +60,8 @@ namespace DM_Aid
 
             builder.Services.AddTransient<LoginPage>();
             builder.Services.AddTransient<SignupPage>();
+
+            builder.Services.AddSingleton<AppShell>();
             
             
             builder.Services.AddSingleton<HomePage>();

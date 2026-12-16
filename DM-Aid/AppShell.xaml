@@ -18,7 +18,7 @@
 
     <ShellContent
     Route="SignUpPage"
-    ContentTemplate="{DataTemplate auth:SignUpPage}" />
+    ContentTemplate="{DataTemplate auth:SignupPage}" />
 
 
     <TabBar>
