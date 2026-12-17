@@ -38,6 +38,8 @@ namespace DM_Aid.ViewModel.Navigationbar
             _navigationService = navigationService;
         }
 
+        
+
         [RelayCommand]
         public async Task LoadHome()
         {

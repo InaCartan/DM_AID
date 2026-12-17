@@ -1,6 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using DM_Aid.Model;
+using DM_Aid.Services;
 using DM_Aid.Services.Interfaces;
 using System.Collections.ObjectModel;
 
@@ -15,13 +16,13 @@ namespace DM_Aid.ViewModel.Navigationbar
 
         // In Shaa Allah, ObservableCollection is used to update the ui if a change happens
         // (gives notification when items get added or removed). 
-        public ObservableCollection<Campaign> Campaigns { get; set; } = new ObservableCollection<Campaign>();
+        public ObservableCollection<Campaign> MiddleEastCampaigns { get; } = new();
+        public ObservableCollection<Campaign> AfricaCampaigns { get; } = new();
+        public ObservableCollection<Campaign> EuropeCampaigns { get; } = new();
 
         // The next 4 newest campaigns
         public ObservableCollection<Campaign> LatestCampaigns { get; } = new();
 
-        // All campaigns 
-        public ObservableCollection<Campaign> Campaign { get; } = new();
 
         // True while the user pulls down to refresh (used by the RefreshView in HomePage.xaml)
         [ObservableProperty]
@@ -39,31 +40,40 @@ namespace DM_Aid.ViewModel.Navigationbar
         }
 
         [RelayCommand]
-        public async Task LoadHome()
+        public async Task LoadCampaignsByRegion()
         {
-
             try
             {
-                // Fetch everything first, so a failed load doesn't wipe what is already on screen
                 var campaigns = (await _dataService.GetCampaign()).ToList();
 
-                Campaigns.Clear();
+                MiddleEastCampaigns.Clear();
+                AfricaCampaigns.Clear();
+                EuropeCampaigns.Clear();
                 LatestCampaigns.Clear();
 
                 foreach (var campaign in campaigns)
                 {
-                    Campaigns.Add(campaign);
+                    switch (campaign.Region)
+                    {
+                        case "Mellem Østen":
+                            MiddleEastCampaigns.Add(campaign);
+                            break;
+                        case "Afrika":
+                            AfricaCampaigns.Add(campaign);
+                            break;
+                        case "Europa":
+                            EuropeCampaigns.Add(campaign);
+                            break;
+                    }
                 }
 
                 
-                
-
-                foreach (var campaign in campaigns.Skip(1).Take(4))
+                foreach (var campaign in campaigns.Take(4))
                 {
                     LatestCampaigns.Add(campaign);
                 }
             }
-            catch 
+            catch
             {
                 await _dialogService.ShowAlert("Error", "Unable to load campaigns, try to refresh page");
             }
@@ -75,7 +85,7 @@ namespace DM_Aid.ViewModel.Navigationbar
         {
             try
             {
-                await LoadHome();
+                await LoadCampaignsByRegion();
             }
             finally
             {
@@ -83,6 +93,20 @@ namespace DM_Aid.ViewModel.Navigationbar
             }
         }
 
+
+
+        // In Shaa Allah ta'ala, this func navigates to the pages
+        [RelayCommand]
+        private async Task NavToCampaignTabPage()
+        {
+            await _navigationService.GoToAsync(AppRoutes.CampaignTab);
+        }
+
+        [RelayCommand]
+        private async Task NavToDonationPage()
+        {
+            await _navigationService.GoToAsync(AppRoutes.Donation);
+        }
 
     }
 }

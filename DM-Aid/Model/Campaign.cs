@@ -24,6 +24,10 @@ namespace DM_Aid.Model
         [Column("image_path")]
         public string ImagePath { get; set; } = string.Empty;
 
+        
+        [Column("region")]
+        public string Region { get; set; } = string.Empty;
+
 
 
         [Column("made_at", ignoreOnInsert: true)]

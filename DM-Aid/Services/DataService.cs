@@ -24,7 +24,7 @@ namespace DM_Aid.Services
 
         public async Task<IEnumerable<Campaign>> GetCampaign()
         {
-            // In Shaa Allah ta'ala, get all audios from Campaigns table 
+            // In Shaa Allah ta'ala, get all campaigns from Campaigns table 
             var response = await _supabaseClient.From<Campaign>().Get();
 
             return response.Models.OrderByDescending(c => c.MadeAt);

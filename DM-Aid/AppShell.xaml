@@ -33,14 +33,14 @@
         <!-- Campaign -->
         <ShellContent
         Title="Campaign"
-            
+        Icon="tab_library.png"    
         ContentTemplate="{DataTemplate navigation:CampaignPage}"
         Route="CampaignPage"/>
 
         <!-- Profile -->
         <ShellContent
         Title="Profile"
-        
+        Icon="tab_profile.png"    
         ContentTemplate="{DataTemplate navigation:ProfilePage}"
         Route="ProfilePage/"/>
 
