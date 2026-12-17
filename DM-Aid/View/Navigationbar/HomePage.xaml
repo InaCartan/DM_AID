@@ -98,8 +98,7 @@
                                                     TextColor="#1B75BC"
                                                     BorderColor="#1B75BC"
                                                     BorderWidth="1"
-                                                    Command="{Binding NavToCampaignTabPageCommand,
-                                                             Source={RelativeSource AncestorType={x:Type viewmodel:HomeViewModel}}}" />
+                                                    Clicked="OnReadMoreClicked" />
 
                                             <Button Grid.Column="1"
                                                     Text="Doner"
@@ -107,8 +106,7 @@
                                                     CornerRadius="10"
                                                     BackgroundColor="#FFB800"
                                                     TextColor="#12324E"
-                                                    Command="{Binding NavToDonationPageCommand,
-                                                                Source={RelativeSource AncestorType={x:Type viewmodel:HomeViewModel}}}" />                
+                                                    Clicked="OnDonateClicked"/>                
                                         </Grid>
                                     </VerticalStackLayout>
                                 </Border>
@@ -173,8 +171,7 @@
                                                     TextColor="#1B75BC"
                                                     BorderColor="#1B75BC"
                                                     BorderWidth="1"
-                                                    Command="{Binding NavToCampaignTabPageCommand,
-                                                             Source={RelativeSource AncestorType={x:Type viewmodel:HomeViewModel}}}" />
+                                                    Clicked="OnReadMoreClicked" />
 
                                             <Button Grid.Column="1"
                                                     Text="Doner"
@@ -182,8 +179,7 @@
                                                     CornerRadius="10"
                                                     BackgroundColor="#FFB800"
                                                     TextColor="#12324E"
-                                                    Command="{Binding NavToDonationPageCommand,
-                                                                Source={RelativeSource AncestorType={x:Type viewmodel:HomeViewModel}}}" />
+                                                    Clicked="OnDonateClicked" />
                                         </Grid>
                                     </VerticalStackLayout>
                                 </Border>
@@ -248,8 +244,7 @@
                                                     TextColor="#1B75BC"
                                                     BorderColor="#1B75BC"
                                                     BorderWidth="1"
-                                                    Command="{Binding NavToCampaignTabPageCommand,
-                                                             Source={RelativeSource AncestorType={x:Type viewmodel:HomeViewModel}}}" />
+                                                    Clicked="OnReadMoreClicked" />
 
                                             <Button Grid.Column="1"
                                                     Text="Doner"
@@ -257,8 +252,7 @@
                                                     CornerRadius="10"
                                                     BackgroundColor="#FFB800"
                                                     TextColor="#12324E"
-                                                    Command="{Binding NavToDonationPageCommand,
-                                                                Source={RelativeSource AncestorType={x:Type viewmodel:HomeViewModel}}}" />
+                                                    Clicked="OnDonateClicked"  />
                                         </Grid>
                                     </VerticalStackLayout>
                                 </Border>

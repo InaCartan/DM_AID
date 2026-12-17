@@ -25,4 +25,16 @@ public partial class HomePage : ContentPage
         base.OnAppearing();
         await _viewModel.LoadCampaignsByRegion();
     }
+
+    private async void OnReadMoreClicked(object sender, EventArgs e)
+    {
+        if (sender is Button { BindingContext: Campaign campaign })
+            await _viewModel.NavToCampaignTabPage(campaign);
+    }
+
+    private async void OnDonateClicked(object sender, EventArgs e)
+    {
+        if (sender is Button { BindingContext: Campaign campaign })
+            await _viewModel.NavToDonationPage(campaign);
+    }
 }

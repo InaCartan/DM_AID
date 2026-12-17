@@ -96,16 +96,16 @@ namespace DM_Aid.ViewModel.Navigationbar
 
 
         // In Shaa Allah ta'ala, this func navigates to the pages
-        [RelayCommand]
-        private async Task NavToCampaignTabPage()
+        public async Task NavToCampaignTabPage(Campaign campaign)
         {
-            await _navigationService.GoToAsync(AppRoutes.CampaignTab);
+            await _navigationService.GoToAsyncWithObject("CampaignTabPage",
+                new Dictionary<string, object> { { "Campaign", campaign } });
         }
 
-        [RelayCommand]
-        private async Task NavToDonationPage()
+        public async Task NavToDonationPage(Campaign campaign)
         {
-            await _navigationService.GoToAsync(AppRoutes.Donation);
+            await _navigationService.GoToAsyncWithObject("DonationPage",
+                new Dictionary<string, object> { { "Campaign", campaign } });
         }
 
     }
