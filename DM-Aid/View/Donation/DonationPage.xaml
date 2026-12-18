@@ -1,12 +1,29 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+<ContentPage x:Class="DM_Aid.View.Donation.DonationPage"
+             
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="DM_Aid.View.Donation.DonationPage"
-             Title="DonationPage">
-    <VerticalStackLayout>
+
+             Shell.BackgroundColor="White"
+             Shell.TitleColor="#1B75BC"
+             BackgroundColor="White">
+          
+    <!-- logo -->
+    <Shell.TitleView>
+        <Image Source="danishmuslim_aid.png"
+           HeightRequest="36"
+           Aspect="AspectFit"
+           HorizontalOptions="Start"
+           VerticalOptions="Center" />
+    </Shell.TitleView>
+
+        <VerticalStackLayout>
         <Label 
-            Text="Welcome to .NET MAUI!"
+            Text="Betalingssytem vil In Shaa Allah blive tilføjet i fremtiden!"
+            FontSize="24"
             VerticalOptions="Center" 
             HorizontalOptions="Center" />
+
+        
     </VerticalStackLayout>
 </ContentPage>

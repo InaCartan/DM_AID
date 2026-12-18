@@ -46,9 +46,12 @@ namespace DM_Aid
 
 
             // ViewModels
+            builder.Services.AddTransient<CampaignTabViewModel>();
+            builder.Services.AddTransient<DonationViewModel>();
+
             builder.Services.AddSingleton<HomeViewModel>();
             builder.Services.AddSingleton<CampaignViewModel>();
-            builder.Services.AddSingleton<DonationViewModel>();
+
 
             builder.Services.AddTransient<AuthViewModel>();
             builder.Services.AddTransient<ProfileViewModel>();

@@ -1,12 +1,74 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+<ContentPage x:Class="DM_Aid.View.Donation.CampaignTabPage"
+             xmlns:viewmodel="clr-namespace:DM_Aid.ViewModel.Donation"
+             
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="DM_Aid.View.Donation.CampaignTabPage"
-             Title="CampaignTabPage">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+             
+             
+             Shell.BackgroundColor="White"
+             Shell.TitleColor="#1B75BC"
+             BackgroundColor="White"
+             
+             x:DataType="viewmodel:CampaignTabViewModel">
+
+    <Shell.TitleView>
+        <HorizontalStackLayout>
+            <Image Source="danishmuslim_aid.png"
+               HeightRequest="36"
+               Aspect="AspectFit"
+               HorizontalOptions="Start"
+               VerticalOptions="Center" />
+            <Label Text="  Danish Muslim AID"
+               FontSize="20"
+               FontAttributes="Bold"
+               TextColor="#1B75BC"
+               VerticalOptions="Center" />
+        </HorizontalStackLayout>
+    </Shell.TitleView>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16,16,16,28" Spacing="16">
+
+            <!-- Picture -->
+            <Border StrokeThickness="0"
+                    StrokeShape="RoundRectangle 22"
+                    BackgroundColor="#D6E8F7">
+                <Image Source="{Binding Campaign.ImageUrl}"
+                       HeightRequest="260"
+                       Aspect="AspectFill" />
+            </Border>
+
+            <!-- Name and description -->
+            <Border Padding="18"
+                    StrokeThickness="1"
+                    Stroke="#E2EAF2"
+                    StrokeShape="RoundRectangle 20"
+                    BackgroundColor="#F3F7FB">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="{Binding Campaign.CampaignName}"
+                           FontSize="22"
+                           FontAttributes="Bold"
+                           TextColor="#12324E" />
+                    <Label Text="{Binding Campaign.Region}"
+                           FontSize="14"
+                           TextColor="#1B75BC" />
+                    
+                    <Label Text="{Binding Campaign.Description}"
+                           FontSize="15"
+                           TextColor="#5B6B7A" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Donate button -->
+            <Button Text="Doner"
+                    HeightRequest="50"
+                    CornerRadius="12"
+                    FontAttributes="Bold"
+                    BackgroundColor="#FFB800"
+                    TextColor="#12324E"
+                    Command="{Binding NavToDonationPageCommand}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>

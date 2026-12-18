@@ -1,6 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using DM_Aid.Services.Interfaces;
+using System.Globalization; 
 
 namespace DM_Aid.ViewModel.Navigationbar
 {
@@ -15,7 +16,14 @@ namespace DM_Aid.ViewModel.Navigationbar
         [ObservableProperty]
         public partial string DonorName { get; set; } = string.Empty;
 
-        public ProfileViewModel(
+
+        [ObservableProperty]
+        public partial string DonorInitial { get; set; } = string.Empty;
+
+        [ObservableProperty]
+        public partial string JoinedDate { get; set; } = string.Empty;
+
+    public ProfileViewModel(
             IDialogService dialogService,
             IAuthService authService,
             IDataService dataService,
@@ -48,6 +56,10 @@ namespace DM_Aid.ViewModel.Navigationbar
 
                 var donor = await _dataService.GetDonor(user.Id);
                 DonorName = donor?.donorName ?? string.Empty;
+                DonorInitial = DonorName.Length > 0 ? DonorName[0].ToString().ToUpper() : "?";
+                JoinedDate = donor != null
+                    ? donor.MadeAt.ToString("d. MMMM yyyy", new CultureInfo("da-DK"))
+                    : string.Empty;
             }
             else
             {

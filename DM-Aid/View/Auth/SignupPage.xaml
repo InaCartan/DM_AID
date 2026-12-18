@@ -1,16 +1,19 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage x:Class="DM_Aid.View.Auth.SignupPage"
-             Title="SignupPage"
+            
     
              xmlns:viewmodel="clr-namespace:DM_Aid.ViewModel.Auth"
              x:DataType="viewmodel:AuthViewModel"
              xmlns:model="clr-namespace:DM_Aid.Model"
+             
+             Shell.BackgroundColor="White"
+             Shell.TitleColor="#1B75BC"
+             BackgroundColor="White"
 
              xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
              
-             >
-
+            
     <ScrollView>
 
         <VerticalStackLayout
@@ -18,17 +21,22 @@
         Spacing="20"
         VerticalOptions="Center">
 
+            <!-- Logo -->
+            <Image Source="danishmuslim_aid.png"
+             HeightRequest="70"
+             Aspect="AspectFit"
+             HorizontalOptions="Center"
+             VerticalOptions="Center" />
+
+
             <!-- Title -->
             <Label
             Text="DM-Aid"
-            FontSize="32"
+            FontSize="25"
             FontAttributes="Bold"
             HorizontalOptions="Center" />
 
-            <Label
-            Text="Sign up"
-            FontSize="20"
-            HorizontalOptions="Center" />
+            
 
 
 
@@ -93,11 +101,13 @@
             <Button
             Text="Opret dig!"
             Command="{Binding SignUpCommand}"
+            TextColor="#1B75BC"
             BackgroundColor="Transparent"/>
 
             <Button
             Text="Har du allerede en bruger?"
             Command="{Binding LogInRedirectCommand}"
+            TextColor="Black"
             BackgroundColor="Transparent"/>
 
         </VerticalStackLayout>

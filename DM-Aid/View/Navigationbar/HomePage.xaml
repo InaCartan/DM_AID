@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage x:Class="DM_Aid.View.Navigationbar.HomePage"
              
-             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:model="clr-namespace:DM_Aid.Model"
              xmlns:viewmodel="clr-namespace:DM_Aid.ViewModel.Navigationbar"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             
 
              Shell.BackgroundColor="White"
              Shell.TitleColor="#1B75BC"
@@ -14,12 +15,21 @@
 
     <!-- Logo -->
     <Shell.TitleView>
+        <HorizontalStackLayout>
         <Image Source="danishmuslim_aid.png"
                HeightRequest="36"
                Aspect="AspectFit"
                HorizontalOptions="Start"
                VerticalOptions="Center" />
+            <Label Text="  Danish Muslim AID"
+               FontSize="20"
+               FontAttributes="Bold"
+               TextColor="#1B75BC"
+               VerticalOptions="Center" />
+        </HorizontalStackLayout>
     </Shell.TitleView>
+
+    
 
     <ScrollView>
         <VerticalStackLayout Padding="0,16,0,28" Spacing="24">
@@ -50,7 +60,7 @@
                        TextColor="#12324E" />
 
                 <ScrollView Orientation="Horizontal"
-                            HeightRequest="300"
+                            HeightRequest="350"
                             HorizontalScrollBarVisibility="Never">
                     <HorizontalStackLayout x:Name="MiddleEastLayout"
                                            Padding="16,0"
@@ -58,7 +68,7 @@
                                            BindableLayout.ItemsSource="{Binding MiddleEastCampaigns}">
                         <BindableLayout.ItemTemplate>
                             <DataTemplate x:DataType="model:Campaign">
-                                <Border WidthRequest="250"
+                                <Border WidthRequest="340"
                                         StrokeThickness="1"
                                         Stroke="#E2EAF2"
                                         StrokeShape="RoundRectangle 20"
@@ -125,7 +135,7 @@
                        TextColor="#12324E" />
 
                 <ScrollView Orientation="Horizontal"
-                            HeightRequest="300"
+                            HeightRequest="350"
                             HorizontalScrollBarVisibility="Never">
                     <HorizontalStackLayout x:Name="AfricaLayout"
                                            Padding="16,0"
@@ -133,7 +143,7 @@
                                            BindableLayout.ItemsSource="{Binding AfricaCampaigns}">
                         <BindableLayout.ItemTemplate>
                             <DataTemplate x:DataType="model:Campaign">
-                                <Border WidthRequest="250"
+                                <Border WidthRequest="340"
                                         StrokeThickness="1"
                                         Stroke="#E2EAF2"
                                         StrokeShape="RoundRectangle 20"
@@ -198,7 +208,7 @@
                        TextColor="#12324E" />
 
                 <ScrollView Orientation="Horizontal"
-                            HeightRequest="300"
+                            HeightRequest="350"
                             HorizontalScrollBarVisibility="Never">
                     <HorizontalStackLayout x:Name="EuropeLayout"
                                            Padding="16,0"
@@ -206,7 +216,7 @@
                                            BindableLayout.ItemsSource="{Binding EuropeCampaigns}">
                         <BindableLayout.ItemTemplate>
                             <DataTemplate x:DataType="model:Campaign">
-                                <Border WidthRequest="250"
+                                <Border WidthRequest="340"
                                         StrokeThickness="1"
                                         Stroke="#E2EAF2"
                                         StrokeShape="RoundRectangle 20"

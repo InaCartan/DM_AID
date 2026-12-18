@@ -17,6 +17,7 @@ namespace DM_Aid
             _startupService = startupService;
             _appShell = appShell;
             _dialogService = dialogService;
+            UserAppTheme = AppTheme.Light;
 
 
         }

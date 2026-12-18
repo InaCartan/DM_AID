@@ -6,5 +6,6 @@ namespace DM_Aid.ViewModel.Donation
 {
     public class DonationViewModel
     {
+         
     }
 }

@@ -20,8 +20,6 @@ namespace DM_Aid.ViewModel.Navigationbar
         // The next 4 newest campaigns
         public ObservableCollection<Campaign> LatestCampaigns { get; } = new();
 
-        // All campaigns 
-        public ObservableCollection<Campaign> Campaign { get; } = new();
 
         // True while the user pulls down to refresh (used by the RefreshView in HomePage.xaml)
         [ObservableProperty]
@@ -41,7 +39,7 @@ namespace DM_Aid.ViewModel.Navigationbar
         
 
         [RelayCommand]
-        public async Task LoadHome()
+        public async Task LoadCampaigns()
         {
 
             try
@@ -67,7 +65,7 @@ namespace DM_Aid.ViewModel.Navigationbar
             }
             catch
             {
-                await _dialogService.ShowAlert("Error", "Unable to load campaigns, try to refresh page");
+                await _dialogService.ShowAlert("Error", "Unable to load campaigns");
             }
         }
 
@@ -77,7 +75,7 @@ namespace DM_Aid.ViewModel.Navigationbar
         {
             try
             {
-                await LoadHome();
+                await LoadCampaigns();
             }
             finally
             {
@@ -85,6 +83,18 @@ namespace DM_Aid.ViewModel.Navigationbar
             }
         }
 
+        // In Shaa Allah ta'ala, this func navigates to the pages
+        public async Task NavToCampaignTabPage(Campaign campaign)
+        {
+            await _navigationService.GoToAsyncWithObject("CampaignTabPage",
+                new Dictionary<string, object> { { "Campaign", campaign } });
+        }
+
+        public async Task NavToDonationPage(Campaign campaign)
+        {
+            await _navigationService.GoToAsyncWithObject("DonationPage",
+                new Dictionary<string, object> { { "Campaign", campaign } });
+        }
 
     }
 }

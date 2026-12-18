@@ -19,7 +19,7 @@ namespace DM_Aid.Model
         [Column("profile_image_path")]
         public string ProfileImagePath { get; set; } = string.Empty;
 
-
+        // this is used to save when the donor was add to the database
         [Column("made_at", ignoreOnInsert: true)]
         public DateTime MadeAt { get; set; }
 

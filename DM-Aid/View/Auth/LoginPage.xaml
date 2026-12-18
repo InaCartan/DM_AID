@@ -1,10 +1,14 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage x:Class="DM_Aid.View.Auth.LoginPage"
-             Title="LoginPage"
+             
              
              xmlns:viewmodel="clr-namespace:DM_Aid.ViewModel.Auth"
              x:DataType="viewmodel:AuthViewModel"
              xmlns:model="clr-namespace:DM_Aid.Model"
+             
+             Shell.BackgroundColor="White"
+             Shell.TitleColor="#1B75BC"
+             BackgroundColor="White"
              
              xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
@@ -15,17 +19,20 @@
         Padding="30"
         Spacing="20"
         VerticalOptions="Center">
+            
+            <!-- Logo -->
+            <Image Source="danishmuslim_aid.png"
+            HeightRequest="70"
+            Aspect="AspectFit"
+            
+            HorizontalOptions="Center"
+            VerticalOptions="Center" />
 
             <!-- Title -->
             <Label
             Text="DM-Aid"
-            FontSize="32"
+            FontSize="25"
             FontAttributes="Bold"
-            HorizontalOptions="Center" />
-
-            <Label
-            Text="Login"
-            FontSize="20"
             HorizontalOptions="Center" />
 
 
@@ -71,14 +78,16 @@
 
             <!-- Login Button -->
             <Button
-        Text="Login"
-        Command="{Binding LogInCommand}"
-        BackgroundColor="Transparent"/>
+            Text="Login"
+            Command="{Binding LogInCommand}"
+            TextColor="Black"
+            BackgroundColor="Transparent"/>
 
             <Button
-        Text="Ny her? Opret en bruger hos DM-AID!"
-        Command="{Binding SignUpRedirectCommand}"
-        BackgroundColor="Transparent"/>
+            Text="Ny her? Opret en bruger hos DM-AID!"
+            Command="{Binding SignUpRedirectCommand}"
+            TextColor="#1B75BC"
+            BackgroundColor="Transparent"/>
 
         </VerticalStackLayout>
 

@@ -1,12 +1,97 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+<ContentPage x:Class="DM_Aid.View.Navigationbar.CampaignPage"
+             xmlns:model="clr-namespace:DM_Aid.Model"
+             xmlns:viewmodel="clr-namespace:DM_Aid.ViewModel.Navigationbar"
+             
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="DM_Aid.View.Navigationbar.CampaignPage"
-             Title="CampaignPage">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+             
+             Shell.BackgroundColor="White"
+             Shell.TitleColor="#1B75BC"
+             BackgroundColor="White"
+             
+             x:DataType="viewmodel:CampaignViewModel">
+
+    <!-- Logo -->
+    <Shell.TitleView>
+        <HorizontalStackLayout>
+            <Image Source="danishmuslim_aid.png"
+                   HeightRequest="36"
+                   Aspect="AspectFit"
+                   HorizontalOptions="Start"
+                   VerticalOptions="Center" />
+            <Label Text="  Danish Muslim AID"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="#1B75BC"
+                   VerticalOptions="Center" />
+        </HorizontalStackLayout>
+    </Shell.TitleView>
+
+
+    <ScrollView>
+        <VerticalStackLayout
+                       Padding="16,0"
+                       Spacing="14"
+                       BindableLayout.ItemsSource="{Binding Campaigns}">
+            <BindableLayout.ItemTemplate>
+                <DataTemplate x:DataType="model:Campaign">
+                    <Border WidthRequest="350"
+                    StrokeThickness="1"
+                    Stroke="#E2EAF2"
+                    StrokeShape="RoundRectangle 20"
+                    BackgroundColor="#F3F7FB">
+
+                        <VerticalStackLayout>
+                            <Grid HeightRequest="300"
+                                  
+                          BackgroundColor="#D6E8F7">
+                                <Image Source="{Binding ImageUrl}"
+                               Aspect="AspectFill" />
+                            </Grid>
+
+                            <VerticalStackLayout Padding="14" Spacing="6">
+                                <Label Text="{Binding CampaignName}"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               MaxLines="1"
+                               LineBreakMode="TailTruncation"
+                               TextColor="#12324E" />
+                                <Label Text="{Binding Description}"
+                               FontSize="13"
+                               MaxLines="2"
+                               LineBreakMode="TailTruncation"
+                               TextColor="#5B6B7A" />
+                            </VerticalStackLayout>
+
+                            <!-- Buttons -->
+                            <Grid ColumnDefinitions="*,*"
+                          ColumnSpacing="10"
+                          Padding="14,0,14,14">
+
+                                <Button Grid.Column="0"
+                                Text="Læs mere"
+                                HeightRequest="44"
+                                CornerRadius="10"
+                                BackgroundColor="White"
+                                TextColor="#1B75BC"
+                                BorderColor="#1B75BC"
+                                BorderWidth="1"
+                                Clicked="OnReadMoreClicked" />
+
+                                <Button Grid.Column="1"
+                                Text="Doner"
+                                HeightRequest="44"
+                                CornerRadius="10"
+                                BackgroundColor="#FFB800"
+                                TextColor="#12324E"
+                                Clicked="OnDonateClicked"/>
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </BindableLayout.ItemTemplate>
+        </VerticalStackLayout>
+    </ScrollView>
+
 </ContentPage>
